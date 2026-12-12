@@ -1,27 +1,48 @@
-# Gestion
+# 💸 Fábrica de Trabajos — Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.7.
+Cliente web en **Angular 18** para gestionar transacciones de ingreso y egreso. Consume la API con autenticación JWT.
 
-## Development server
+> Backend: [fabrica-trabajos-backend](https://github.com/balvin22/fabrica-trabajos-backend) (Laravel)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## ✨ Funcionalidades
 
-## Code scaffolding
+- **Login** con JWT; el token se guarda en `localStorage`.
+- **Interceptores HTTP** que agregan la URL base de la API y el token `Authorization` a cada petición.
+- **Gestión de transacciones:** listar, crear, editar y eliminar.
+- Tipos de transacción (ingreso / egreso) cargados desde la API.
+- Componentes standalone y **carga diferida de rutas** (`loadComponent`).
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## 🛠️ Stack
 
-## Build
+Angular 18 · TypeScript · RxJS · componentes standalone · HttpClient con interceptores
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## 🗂️ Estructura
 
-## Running unit tests
+```
+src/app/
+├── pages/
+│   ├── login/            # inicio de sesión
+│   └── transacciones/    # CRUD de transacciones
+└── shared/
+    ├── services/         # auth, token, transacción, tipo de transacción
+    ├── interceptors/     # api.interceptor (URL base), token.interceptor (JWT)
+    ├── models/           # modelos de dominio
+    └── dto/              # objetos de entrada para crear, actualizar y hacer login
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## 🚀 Cómo ejecutarlo
 
-## Running end-to-end tests
+Necesitas el [backend](https://github.com/balvin22/fabrica-trabajos-backend) corriendo en `http://127.0.0.1:8000`.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```bash
+git clone https://github.com/balvin22/fabrica-trabajos-frontend.git
+cd fabrica-trabajos-frontend
+npm install
+npx ng serve
+```
 
-## Further help
+Abre `http://localhost:4200`. La URL de la API se configura en `src/environments/environment.ts`.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 👤 Autor
+
+**Sebastián Balvín** · [GitHub](https://github.com/balvin22)
